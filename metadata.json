@@ -1,0 +1,6 @@
+{
+  "name": "پژواک — پلتفرم ارتباط صوتی، تصویری و چت تیمی",
+  "description": "پلتفرم ارتباط صوتی، ویدئوکال، شیر اسکرین و چت متنی امن مشابه دیسکورد با نویز کنسلینگ زنده، چنل‌های عمومی و خصوصی، پنل ادمین و درگاه پرداخت آبان گیت‌وی، زرین‌پال و زیبال.",
+  "requestFramePermissions": ["microphone", "camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
