@@ -9,8 +9,13 @@ interface DeployGuideProps {
 
 const ENV_SAMPLE = `APP_URL=https://chat.yourdomain.ir
 PORT=3000
-DATA_DIR=./data
 SESSION_SECRET=یک_رشته_تصادفی_طولانی_حداقل_۳۲_کاراکتر
+
+# تنظیمات اتصال PostgreSQL (روی لیارا، همروش، Render یا Cloud SQL)
+SQL_HOST=your-postgres-host
+SQL_USER=your-postgres-user
+SQL_PASSWORD=your-postgres-password
+SQL_DB_NAME=pazhvak_db
 
 # درگاه آبان گیت‌وی (برای تست از ag_test_ و برای واقعی از ag_live_ استفاده کنید)
 ABANGATEWAY_API_KEY=ag_live_xxxxxxxxxxxx

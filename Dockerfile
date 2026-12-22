@@ -10,11 +10,15 @@ WORKDIR /app
 ENV NODE_ENV=production
 ENV PORT=3000
 COPY package*.json ./
-RUN npm install --omit=dev
+RUN npm install
 COPY --from=builder /app/dist ./dist
-COPY --from=builder /app/public ./public 2>/dev/null || true
-RUN mkdir -p /app/data && chown -R node:node /app
+COPY --from=builder /app/server ./server
+COPY --from=builder /app/server.ts ./server.ts
+COPY --from=builder /app/src/db ./src/db
+COPY --from=builder /app/src/lib ./src/lib
+COPY --from=builder /app/src/types.ts ./src/types.ts
+COPY --from=builder /app/firebase-applet-config.json ./firebase-applet-config.json
+COPY --from=builder /app/tsconfig.json ./tsconfig.json
 USER node
 EXPOSE 3000
-VOLUME ["/app/data"]
-CMD ["node", "dist/server.js"]
+CMD ["npm", "start"]

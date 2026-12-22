@@ -4,15 +4,21 @@ services:
     env: node
     plan: starter
     buildCommand: npm install && npm run build
-    startCommand: node dist/server.js
+    startCommand: npm start
     healthCheckPath: /api/health
     envVars:
       - key: NODE_ENV
         value: production
       - key: PORT
         value: "3000"
-      - key: DATA_DIR
-        value: /var/data/pazhvak
+      - key: SQL_HOST
+        sync: false
+      - key: SQL_USER
+        sync: false
+      - key: SQL_PASSWORD
+        sync: false
+      - key: SQL_DB_NAME
+        sync: false
       - key: SESSION_SECRET
         generateValue: true
       - key: ABANGATEWAY_API_KEY
@@ -25,7 +31,3 @@ services:
         value: "true"
       - key: ZIBAL_MERCHANT
         sync: false
-    disk:
-      name: pazhvak-disk
-      mountPath: /var/data/pazhvak
-      sizeGB: 1
